@@ -1,41 +1,44 @@
 import { observer } from 'mobx-react-lite';
-import { MeterRow } from './MeterRow';
+import type { Meter } from '../types/Meter';
+import styles from './MeterTable.module.scss';
+import { MeterRow } from './MasterRow/MeterRow';
 
-export const MeterTable = observer(
-  ({ store }: any) => {
-    return (
-      <div className="table-container">
-        <table>
+type MeterTableProps = {
+  store: {
+    rows: Meter[];
+    deleteMeter: (id: string) => void;
+  };
+};
+
+export const MeterTable = observer(({ store }: MeterTableProps) => {
+  return (
+    <div className={styles.tableWrapper}>
+      <div className={styles.tableContainer}>
+        <table className={styles.table}>
           <thead>
             <tr>
-              <th>№</th>
-              <th>Тип</th>
-              <th>Дата установки</th>
-              <th>Автоматический</th>
-              <th>Текущие показания</th>
-              <th>Адрес</th>
-              <th>Примечание</th>
+              <th className={styles.cell}>№</th>
+              <th className={styles.cell}>Тип</th>
+              <th className={styles.cell}>Дата установки</th>
+              <th className={styles.cell}>Автоматический</th>
+              <th className={styles.cell}>Показания</th>
+              <th className={styles.cell}>Адрес</th>
+              <th className={styles.cell}>Примечание</th>
               <th />
             </tr>
           </thead>
 
           <tbody>
-            {store.rows.map(
-              (row: any) => (
-                <MeterRow
-                  key={row.id}
-                  row={row}
-                  onDelete={() =>
-                    store.deleteMeter(
-                      row.id,
-                    )
-                  }
-                />
-              ),
-            )}
+            {store.rows.map((row: Meter) => (
+              <MeterRow
+                key={row.id}
+                row={row}
+                onDelete={() => store.deleteMeter(row.id)}
+              />
+            ))}
           </tbody>
         </table>
       </div>
-    );
-  },
-);
+    </div>
+  );
+});

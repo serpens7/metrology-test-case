@@ -1,0 +1,60 @@
+.row {
+    &:hover {
+        .deleteBtn {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
+
+.cell {
+    vertical-align: middle;
+}
+
+.deleteCell {
+    text-align: center;
+}
+
+.deleteBtn {
+    --bg-color: #fee3e3;
+    --icon-color: #c53030;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.2s ease,
+        background-color 0.2s ease;
+
+    &:hover {
+        --bg-color: #ebd0d0;
+        --icon-color: #932424;
+    }
+
+    svg {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+.typeCell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+    }
+}

@@ -2,9 +2,10 @@ export interface Meter {
   id: string;
   number: number;
   type: string;
-  installationDate: string;
+  meterType: string;
+  installationDate: string | null;
   automatic: string;
-  value: number;
+  value: number | string;
   address: string;
-  description: string;
+  description: string | null;
 }

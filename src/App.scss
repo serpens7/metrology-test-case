@@ -1,0 +1,11 @@
+$app-color: #a1a1a1;
+
+.app {
+  height: 100vh;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}

@@ -1,29 +1,45 @@
-const BASE_URL =
-    'https://showroom.eis24.me/c300/api/v4/test';
 
 export const meterApi = {
     async getMeters(limit: number, offset: number) {
-        const response = await fetch(
-            `${BASE_URL}/meters/?limit=${limit}&offset=${offset}`,
-        );
+        try {
+            const response = await fetch(
+                `/api/meters/?limit=${limit}&offset=${offset}`,
+            );
 
-        return response.json();
+            if (!response.ok) {
+                console.error(
+                    `Ошибка загрузки счетчиков: ${response.status} ${response.statusText}`
+                );
+                return { results: [], count: 0 };
+            }
+
+            const data = await response.json();
+            return data || { results: [], count: 0 };
+        } catch (error) {
+            console.error('Ошибка при запросе счетчиков:', error);
+            return { results: [], count: 0 };
+        }
     },
 
-    async getAreas(ids: string[]) {
-        const response = await fetch(
-            `${BASE_URL}/areas/?id__in=${ids.join(',')}`,
-        );
+    async getArea(id: string) {
+        const response = await fetch(`/api/areas/?id=${id}`);
 
-        return response.json();
+        if (!response.ok) {
+            throw new Error('Ошибка загрузки адреса');
+        }
+
+        const data = await response.json();
+
+        return data.results?.[0];
     },
 
     async deleteMeter(id: string) {
-        await fetch(
-            `${BASE_URL}/meters/${id}/`,
-            {
-                method: 'DELETE',
-            },
-        );
+        const response = await fetch(`/api/meters/${id}/`, {
+            method: 'DELETE',
+        });
+
+        if (!response.ok) {
+            throw new Error(response.statusText);
+        }
     },
 };

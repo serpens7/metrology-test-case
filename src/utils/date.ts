@@ -1,4 +1,6 @@
-  export const formatDate = (date: string) => {
+export const formatDate = (date: string | null) => {
+  if (!date) return '-';
+
   return date
     .slice(0, 10)
     .split('-')
